@@ -18,7 +18,7 @@ import java.util.List;
 @CrossOrigin(origins = "*")
 public class LinkController {
     @PostMapping
-    public boolean createLink(@RequestBody Link newLink){
+    public Link createLink(@RequestBody Link newLink){
         String sql = "INSERT INTO link (title, url) VALUES (?, ?)";
 
         try(Connection conn = DatabaseConnection.getConnection();
@@ -28,11 +28,20 @@ public class LinkController {
             preparedstatement.setString(2, newLink.getUrl());
 
             int rowsAffected = preparedstatement.executeUpdate();
-            return rowsAffected > 0;
+            if (rowsAffected > 0){
+                try (ResultSet resultSet = preparedstatement.getGeneratedKeys()){
+                    if(resultSet.next()){
+                        newLink.setIdLink(resultSet.getInt(1));
+                    }
+                }
+                return newLink;
+            }else {
+                return null;
+            }
 
         } catch (SQLException e) {
             System.out.println("Error al crea el link: " + e.getMessage());
-            return false;
+            return null;
         }
     }
 

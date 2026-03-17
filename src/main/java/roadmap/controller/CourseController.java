@@ -17,7 +17,7 @@ import java.util.List;
 @CrossOrigin(origins = "*")
 public class CourseController {
     @PostMapping
-    public boolean createCourse(@RequestBody Course newCourse){
+    public Course createCourse(@RequestBody Course newCourse){
         String sql = "INSERT INTO course (title, description) VALUES (?, ?)";
 
         try(Connection conn = DatabaseConnection.getConnection();
@@ -27,11 +27,20 @@ public class CourseController {
             preparedstatement.setString(2, newCourse.getDescription());
 
             int rowsAffected = preparedstatement.executeUpdate();
-            return rowsAffected > 0;
+            if (rowsAffected > 0){
+                try (ResultSet resultSet = preparedstatement.getGeneratedKeys()){
+                    if(resultSet.next()){
+                        newCourse.setIdCourse(resultSet.getInt(1));
+                    }
+                }
+                return newCourse;
+            }else {
+                return null;
+            }
 
         } catch (SQLException e) {
             System.out.println("Error al crea el curso: " + e.getMessage());
-            return false;
+            return null;
         }
     }
     
