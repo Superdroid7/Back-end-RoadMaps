@@ -17,7 +17,7 @@ import java.util.List;
 public class RouteController {
 
     @PostMapping
-    public String createRoute(@RequestBody Route newRoute){
+    public Route createRoute(@RequestBody Route newRoute){
         String sql = "INSERT INTO route (name, description) VALUES (?,?)";
         try(Connection conn = DatabaseConnection.getConnection();
             PreparedStatement preparedstatement = conn.prepareStatement(sql)){
@@ -27,16 +27,21 @@ public class RouteController {
 
             int rowsAffected = preparedstatement.executeUpdate();
             if (rowsAffected > 0){
-                return "la ruta " + newRoute.getName() + " fue guardado con exito.";
-            }else{
-                return "No se pudo guardar.";
+                try (ResultSet resultSet = preparedstatement.getGeneratedKeys()){
+                    if(resultSet.next()){
+                        newRoute.setIdRoute(resultSet.getInt(1));
+                    }
+                }
+                return newRoute;
+            }else {
+                return null;
             }
 
         } catch (SQLException e) {
-            return "error al crear la ruta: " + e.getMessage();
+            System.out.println("error al crear la ruta: " + e.getMessage());
+            return null;
         }
-        
-        
+
     }
     @GetMapping
     public List<Route> getAllRoutes(){
