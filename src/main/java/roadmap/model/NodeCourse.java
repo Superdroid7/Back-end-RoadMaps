@@ -1,9 +1,7 @@
 package roadmap.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class NodeCourse {
-    @JsonProperty("id_node")
     private int idNode;
     private int idCourse;
 

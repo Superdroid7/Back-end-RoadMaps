@@ -1,11 +1,9 @@
 package roadmap.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.sql.Timestamp;
 
 public class Link {
-    @JsonProperty("id_link")
     private int idLink;
     private String title;
     private String url;

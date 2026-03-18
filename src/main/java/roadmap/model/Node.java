@@ -1,15 +1,10 @@
 package roadmap.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
 import java.sql.Timestamp;
 
 public class Node {
-    @JsonProperty("id_node")
     private int idNode;
-    @JsonProperty("id_route")
     private int idRoute;
-    @JsonProperty("id_node_type")
     private int idNodeType;
     private String title;
     private String description;
