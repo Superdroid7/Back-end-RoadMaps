@@ -3,33 +3,33 @@ package roadmap.model;
 import java.sql.Timestamp;
 
 public class Node {
-    private int idNode;
-    private int idRoute;
-    private int idNodeType;
+    private Integer idNode;
+    private Integer idRoute;
+    private Integer idNodeType;
     private String title;
     private String description;
     private Timestamp dateCreate;
 
     public Node(){}
 
-    public int getIdNode() {
+    public Integer getIdNode() {
         return idNode;
     }
-    public void setIdNode(int idNode) {
+    public void setIdNode(Integer idNode) {
         this.idNode = idNode;
     }
 
-    public int getIdRoute() {
+    public Integer getIdRoute() {
         return idRoute;
     }
-    public void setIdRoute(int idRoute) {
+    public void setIdRoute(Integer idRoute) {
         this.idRoute = idRoute;
     }
 
-    public int getIdNodeType() {
+    public Integer getIdNodeType() {
         return idNodeType;
     }
-    public void setIdNodeType(int idNodeType) {
+    public void setIdNodeType(Integer idNodeType) {
         this.idNodeType = idNodeType;
     }
 
