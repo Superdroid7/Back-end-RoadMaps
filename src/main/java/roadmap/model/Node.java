@@ -13,7 +13,6 @@ public class Node {
     private int idNodeType;
     private String title;
     private String description;
-    private String typenode;
     private Timestamp dateCreate;
 
     public Node(){}
@@ -51,13 +50,6 @@ public class Node {
     }
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    public String getTypenode() {
-        return typenode;
-    }
-    public void setTypenode(String typenode) {
-        this.typenode = typenode;
     }
 
     public Timestamp getDateCreate() {
