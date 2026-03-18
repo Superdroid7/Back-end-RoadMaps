@@ -6,7 +6,7 @@ import java.sql.*;
 import java.util.*;
 
 @RestController
-@RequestMapping("/api/nodetypes")
+@RequestMapping("/api/node-types")
 @CrossOrigin(origins = "*")
 public class NodeTypeController {
 

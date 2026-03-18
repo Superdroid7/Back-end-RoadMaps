@@ -5,7 +5,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class NodeCourse {
     @JsonProperty("id_node")
     private int idNode;
-    @JsonProperty("id_course")
     private int idCourse;
 
     public NodeCourse(){}
