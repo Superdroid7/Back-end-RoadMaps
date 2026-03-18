@@ -17,6 +17,9 @@ import java.util.List;
 public class NodeController {
     @PostMapping
     public Node createNode(@RequestBody Node newNode) {
+        if (newNode.getIdNodeType() == null) {
+            newNode.setIdNodeType(1);
+        }
         String sql = "INSERT INTO node (id_route,  id_node_type, title, description) VALUES (?, ?, ?, ?)";
 
         try(Connection conn = DatabaseConnection.getConnection();
