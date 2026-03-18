@@ -16,7 +16,7 @@ import java.util.List;
 @CrossOrigin(origins = "*")
 public class NodeController {
     @PostMapping
-    public boolean createNode(@RequestBody Node newNode) {
+    public Node createNode(@RequestBody Node newNode) {
         String sql = "INSERT INTO node (id_route,  id_node_type, title, description) VALUES (?, ?, ?, ?)";
 
         try(Connection conn = DatabaseConnection.getConnection();
@@ -25,14 +25,23 @@ public class NodeController {
             preparedstatement.setInt(2, newNode.getIdNodeType());
             preparedstatement.setString(3, newNode.getTitle());
             preparedstatement.setString(4, newNode.getDescription());
-
+            preparedstatement.executeUpdate();
 
             int rowsAffected = preparedstatement.executeUpdate();
-            return rowsAffected > 0;
+            if (rowsAffected > 0){
+                try (ResultSet resultSet = preparedstatement.getGeneratedKeys()){
+                    if(resultSet.next()){
+                        newNode.setIdNode(resultSet.getInt(1));
+                    }
+                }
+                return newNode;
+            }else {
+                return null;
+            }
 
         } catch (SQLException e) {
             System.out.println("Error al crea el nodo: " + e.getMessage());
-            return false;
+            return null;
         }
     }
     @GetMapping
