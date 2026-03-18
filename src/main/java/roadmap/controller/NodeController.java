@@ -4,10 +4,7 @@ import org.springframework.web.bind.annotation.*;
 import roadmap.config.DatabaseConnection;
 import roadmap.model.Node;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,15 +17,14 @@ public class NodeController {
         if (newNode.getIdNodeType() == null) {
             newNode.setIdNodeType(1);
         }
-        String sql = "INSERT INTO node (id_route,  id_node_type, title, description) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO node (id_route, id_node_type, title, description) VALUES (?, ?, ?, ?)";
 
         try(Connection conn = DatabaseConnection.getConnection();
-            PreparedStatement preparedstatement = conn.prepareStatement(sql)){
-            preparedstatement.setInt(1, newNode.getIdRoute());
-            preparedstatement.setInt(2, newNode.getIdNodeType());
+            PreparedStatement preparedstatement = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
+            preparedstatement.setObject(1, newNode.getIdRoute());
+            preparedstatement.setObject(2, newNode.getIdNodeType());
             preparedstatement.setString(3, newNode.getTitle());
             preparedstatement.setString(4, newNode.getDescription());
-            preparedstatement.executeUpdate();
 
             int rowsAffected = preparedstatement.executeUpdate();
             if (rowsAffected > 0){

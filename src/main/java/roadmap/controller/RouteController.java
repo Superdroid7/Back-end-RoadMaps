@@ -4,10 +4,7 @@ import org.springframework.web.bind.annotation.*;
 import roadmap.config.DatabaseConnection;
 import roadmap.model.Route;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,7 +17,7 @@ public class RouteController {
     public Route createRoute(@RequestBody Route newRoute){
         String sql = "INSERT INTO route (name, description) VALUES (?,?)";
         try(Connection conn = DatabaseConnection.getConnection();
-            PreparedStatement preparedstatement = conn.prepareStatement(sql)){
+            PreparedStatement preparedstatement = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);){
 
             preparedstatement.setString(1, newRoute.getName());
             preparedstatement.setString(2, newRoute.getDescription());

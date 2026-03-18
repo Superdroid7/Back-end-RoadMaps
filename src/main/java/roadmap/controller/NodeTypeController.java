@@ -21,7 +21,7 @@ public class NodeTypeController {
 
             while (rs.next()) {
                 Map<String, Object> type = new HashMap<>();
-                type.put("id_node_type", rs.getInt("id_node_type"));
+                type.put("idNodeType", rs.getInt("id_node_type"));
                 type.put("name", rs.getString("name"));
                 list.add(type);
             }
